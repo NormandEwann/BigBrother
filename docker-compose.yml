@@ -1,0 +1,15 @@
+services:
+  gardien-vocal:
+    build: .
+    restart: unless-stopped
+    environment:
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      VOICE_CHANNEL_ID: ${VOICE_CHANNEL_ID:-}
+      SELF_DEAF: ${SELF_DEAF:-true}
+    volumes:
+      # Keeps the guarded channel and everyone's hours across redeploys.
+      - gardien-data:/app/data
+
+volumes:
+  gardien-data:
